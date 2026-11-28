@@ -43,11 +43,13 @@ pckr.add({
     { "rebelot/kanagawa.nvim" },
     { "rose-pine/neovim" },
 
-    -- Treesitter (+ JSX/HTML auto-tags via ts-autotag)
+    -- Treesitter (+ JSX/HTML auto-tags via ts-autotag). Eager: the main branch
+    -- doesn't support lazy-loading, and its FileType hook must exist before the
+    -- first buffer is read.
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
         run = ":TSUpdate",
-        cond = event("BufRead"),
         requires = { "windwp/nvim-ts-autotag" },
         config = cfg("treesitter"),
     },
@@ -168,7 +170,8 @@ pckr.add({
 
     -- Colorizer
     {
-        "norcalli/nvim-colorizer.lua",
+        -- Maintained fork; the original calls the deprecated vim.tbl_flatten
+        "catgoose/nvim-colorizer.lua",
         cond = event("BufRead"),
         config = function() require("colorizer").setup() end,
     },
