@@ -1,0 +1,17 @@
+# Rosé Pine: starship prompt colours. config.fish appends this to
+# ~/.config/starship/layout.toml; the names match those used there.
+[palettes.zot]
+crust = "#191724"
+os = "#E0DEF4"
+pwd = "#C4A7E7"
+git = "#9CCFD8"
+urgent = "#EB6F92"
+muted = "#403D52"
+muted_text = "#E0DEF4"
+time = "#26233A"
+time_text = "#908CAA"
+cyan = "#9CCFD8"
+green = "#9CCFD8"
+orange = "#F6C177"
+blue = "#C4A7E7"
+success = "#9CCFD8"

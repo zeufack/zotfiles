@@ -1,0 +1,17 @@
+# Catppuccin Mocha: starship prompt colours. config.fish appends this to
+# ~/.config/starship/layout.toml; the names match those used there.
+[palettes.zot]
+crust = "#1E1E2E"
+os = "#CDD6F4"
+pwd = "#89B4FA"
+git = "#A6E3A1"
+urgent = "#F38BA8"
+muted = "#45475A"
+muted_text = "#CDD6F4"
+time = "#313244"
+time_text = "#BAC2DE"
+cyan = "#89DCEB"
+green = "#A6E3A1"
+orange = "#FAB387"
+blue = "#89B4FA"
+success = "#A6E3A1"

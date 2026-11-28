@@ -1,0 +1,17 @@
+# Tokyo Night: starship prompt colours. config.fish appends this to
+# ~/.config/starship/layout.toml; the names match those used there.
+[palettes.zot]
+crust = "#1A1B26"
+os = "#C0CAF5"
+pwd = "#7AA2F7"
+git = "#9ECE6A"
+urgent = "#F7768E"
+muted = "#3B4261"
+muted_text = "#C0CAF5"
+time = "#292E42"
+time_text = "#A9B1D6"
+cyan = "#7DCFFF"
+green = "#9ECE6A"
+orange = "#FF9E64"
+blue = "#7AA2F7"
+success = "#9ECE6A"
