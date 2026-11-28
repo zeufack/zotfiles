@@ -28,7 +28,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 
 | Package    | What                                                                    |
 |------------|-------------------------------------------------------------------------|
-| `sway`     | Window manager. Layers on Fedora's `/usr/share/sway/config.d` drop-ins; also `power-menu`, `sway-record` and `sway-term` in `~/.local/bin` |
+| `sway`     | Window manager. Layers on Fedora's `/usr/share/sway/config.d` drop-ins; also `power-menu`, `wallpaper-set`, `sway-record` and `sway-term` in `~/.local/bin` |
 | `waybar`   | Status bar, based on [athena](https://github.com/haikal-hakim/athena) (MIT) and adapted for sway |
 | `themes`   | Colour themes and `theme-set` (see [Themes](#themes))                   |
 | `dunst`    | Notifications, including the volume/brightness level bars             |
@@ -63,6 +63,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `$mod+Shift+s`                     | Annotate an area with swappy          |
 | `$mod+Shift+r`                     | Record an area or window (Escape: whole screen); press again to stop. Saved to `~/Videos` |
 | `$mod+Shift+t`                     | Pick a theme                          |
+| `$mod+Shift+w`                     | Pick a wallpaper                      |
 | `$mod+Shift+e`                     | Power menu (press again to close)     |
 | `$mod+Escape`                      | Lock                                  |
 | `$mod+Shift+c`                     | Reload sway                           |
@@ -106,8 +107,19 @@ layout label in waybar; repeat after 300 ms at 40/s. Touchpad: tap to click,
 natural scrolling, disabled while typing. Font: JetBrains Mono, with Nerd Font
 symbols for icons. 6px gaps, 2px borders, focus follows the mouse.
 
-Wallpaper: put an image at `~/Pictures/wallpaper.jpg` (or .png/.webp/.jxl) and
-reload sway. Without one, the theme's wallpaper (if any) or Fedora's default is used.
+Wallpaper: put images (.jpg/.png/.webp/.jxl) in `~/Pictures/wallpapers/` and pick
+one with `$mod+Shift+w`, a rofi picker with thumbnails. The choice is kept across
+reloads and logins.
+
+```sh
+wallpaper-set                 # picker
+wallpaper-set city.jpg        # by name in ~/Pictures/wallpapers, or any path
+wallpaper-set --list          # images in the folder; --current prints the chosen one
+wallpaper-set --clear         # forget the choice (also "Theme default" in the picker)
+```
+
+Without a picked one, `~/Pictures/wallpaper.jpg` (or .png/.webp/.jxl) is used, then
+the theme's wallpaper (if any), then Fedora's default.
 
 ## Themes
 

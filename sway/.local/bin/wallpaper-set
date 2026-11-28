@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Pick the wallpaper: wallpaper-set <file|name>, or no argument for a rofi picker
+# (with thumbnails) of the images in ~/Pictures/wallpapers. The choice is saved as
+# a link at ~/.local/state/zot/wallpaper, which sway's wallpaper.sh reads on every
+# reload, so it survives reloads and logins.
+#   wallpaper-set --list      images in the folder
+#   wallpaper-set --current   the chosen image (nothing if none)
+#   wallpaper-set --clear     forget the choice: back to the theme's or Fedora's
+set -euo pipefail
+
+dir="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/zot/wallpaper"
+apply="$HOME/.config/sway/scripts/wallpaper.sh"
+default_entry="Theme default"
+
+images() {
+    find -L "$dir" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' \
+        -o -iname '*.png' -o -iname '*.webp' -o -iname '*.jxl' \) -printf '%P\n' 2>/dev/null | sort
+}
+current() { readlink "$state" 2>/dev/null || true; }
+fail() {
+    echo "wallpaper-set: $1" >&2
+    [[ -n ${WAYLAND_DISPLAY:-} ]] && command -v notify-send >/dev/null \
+        && notify-send -a wallpaper-set "Wallpaper" "$1" || true
+    exit 1
+}
+
+case "${1:-}" in
+    --list) images; exit ;;
+    --current) current; exit ;;
+    --clear) rm -f "$state"; exec "$apply" ;;
+    "")
+        list=$(images)
+        [[ -n $list ]] || fail "no images in $dir"
+        now=$(current); now=${now#"$dir/"}
+        # rofi row: label, then \0icon\x1f<path> for the thumbnail
+        name=$(
+            while IFS= read -r f; do
+                label=$f; [[ $f == "$now" ]] && label="$f  (current)"
+                printf '%s\0icon\x1f%s\n' "$label" "$dir/$f"
+            done <<<"$list"
+            printf '%s\0icon\x1fpreferences-desktop-wallpaper\n' "$default_entry"
+        ) || true
+        name=$(printf '%s' "$name" | rofi -dmenu -i -p wallpaper -show-icons \
+            -theme-str 'element-icon { size: 4em; } listview { lines: 5; }' \
+            | sed 's/  (current)$//') || exit 0
+        [[ -n $name ]] || exit 0
+        if [[ $name == "$default_entry" ]]; then
+            rm -f "$state"; exec "$apply"
+        fi
+        file="$dir/$name"
+        ;;
+    *)
+        if [[ -f $1 ]]; then file=$(realpath "$1"); else file="$dir/$1"; fi
+        ;;
+esac
+
+[[ -f $file ]] || fail "no image '$file'"
+mkdir -p "$(dirname "$state")"
+ln -sfn "$file" "$state"
+exec "$apply"
