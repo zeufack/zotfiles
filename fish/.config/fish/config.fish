@@ -33,10 +33,10 @@ if status is-interactive
     abbr -a k kubectl
     abbr -a t tmux new -A -s main
 
-    alias python python3
     if type -q eza
         alias ls 'eza --group-directories-first --icons=auto'
         alias ll 'eza -la --git --group-directories-first --icons=auto'
         alias lt 'eza --tree --level=2 --icons=auto'
     end
+
 end
