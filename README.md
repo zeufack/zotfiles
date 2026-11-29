@@ -16,8 +16,7 @@ WITH_COPR=1 ./bootstrap.sh  # also ghostty + yazi from COPR
 
 - installs the dnf packages (sway tools, CLI tools, fonts) and the Nerd Font symbols
 - stows every package below
-- installs the [starship](https://starship.rs) prompt (from the `atim/starship` COPR)
-- installs tmux plugins (TPM) and fish plugins (fisher, tide) and sets up the tide prompt as a fallback
+- installs tmux plugins (TPM) and fish plugins (fisher, tide) and sets up the tide prompt
 - sets the theme to Tokyo Night if none is set yet
 - enables the ssh-agent and kanshi user services
 - sets GTK apps to dark mode, and fish as the login shell
@@ -34,7 +33,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `dunst`    | Notifications, including the volume/brightness level bars             |
 | `foot`     | Terminal (used when ghostty isn't installed)                            |
 | `rofi`     | Launcher, window switcher, clipboard history, theme picker              |
-| `fish`     | Shell, with the [starship](https://starship.rs) prompt (see [Shell](#shell)) |
+| `fish`     | Shell, with the [tide](https://github.com/IlanCosman/tide) prompt (see [Shell](#shell)) |
 | `tmux`     | Prefix `C-a`, vi keys, powerline status bar (see [tmux](#tmux))         |
 | `nvim`     | Lua config with pckr.nvim, LSP via mason; colorscheme follows the theme |
 | `wlogout`  | Power menu: one row of lock, hibernate, logout, shutdown, suspend, reboot |
@@ -134,13 +133,13 @@ theme-set --list       # theme names; --current prints the active one
 ```
 
 Switching reloads sway, waybar, tmux and dunst, and recolours running fish shells
-(including the starship or tide prompt) and nvim. The power menu, PDF viewer and lock screen
+(including the tide prompt) and nvim. The power menu, PDF viewer and lock screen
 pick it up the next time they open. Open foot windows keep the old colours until
 reopened.
 
 A theme is a folder with one file per app: `sway.conf`, `waybar.css` (also used by
 the power menu), `rofi.rasi`, `foot.ini`, `dunst.conf`, `swaylock.conf`,
-`tmux.conf`, `fish.fish`, `starship.toml`, `tide.fish`, `zathurarc` and `nvim.lua` (the colorscheme
+`tmux.conf`, `fish.fish`, `tide.fish`, `zathurarc` and `nvim.lua` (the colorscheme
 name; its plugin must be in `nvim/lua/plugins.lua`). Copy an existing theme to
 make a new one. Drop a `wallpaper.jpg` (or .png/.webp/.jxl) in a theme to ship a
 wallpaper; `~/Pictures/wallpaper.*` still wins if present.
@@ -149,14 +148,10 @@ wallpaper; `~/Pictures/wallpaper.*` still wins if present.
 
 fish, with the environment and PATH in `conf.d/env.fish`.
 
-- **Prompt:** starship, laid out like tide's Rainbow style on two lines (OS,
-  folder, git, then exit status, duration, language versions and time on the
-  right). The layout is `~/.config/starship/layout.toml` and the colours are the
-  theme's `starship.toml` palette. fish joins the two into
-  `~/.cache/zot/starship.toml` (`$STARSHIP_CONFIG`) at startup and on every
-  theme switch, so edit the source files, not the generated one. Without
-  starship, fish falls back to tide (`tide configure` changes its layout).
-  Fisher plugins live in `~/.local/share/fisher`, and `fish_plugins` lists them.
+- **Prompt:** tide, Rainbow style on two lines (OS, folder, git, then language
+  versions and time on the right). Change the layout with `tide configure`;
+  colours come from the theme. Fisher plugins live in `~/.local/share/fisher`,
+  and `fish_plugins` lists them.
 - **Tools:** zoxide (`z <dir>`), fzf (`Ctrl+r` history, `Ctrl+t` files,
   `Alt+c` folders), direnv, eza for `ls`/`ll`/`lt`, and `mkcd` to make a folder
   and enter it.

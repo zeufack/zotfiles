@@ -24,13 +24,6 @@ DNF_PKGS=(
 echo ">> dnf packages"
 sudo dnf install -y "${DNF_PKGS[@]}"
 
-# Prompt (fish falls back to tide without it). Fedora doesn't package it.
-if ! command -v starship >/dev/null; then
-    echo ">> COPR: starship"
-    sudo dnf copr enable -y atim/starship
-    sudo dnf install -y starship
-fi
-
 if [[ ${WITH_COPR:-0} == 1 ]]; then
     echo ">> COPR: ghostty, yazi"
     sudo dnf copr enable -y scottames/ghostty
