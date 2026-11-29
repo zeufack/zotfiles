@@ -6,6 +6,9 @@ set -gx EDITOR nvim
 set -gx VISUAL nvim
 set -gx MANPAGER 'nvim +Man!'
 
+# Obsidian vault; theme-set copies the theme's colours into it
+set -gx OBSIDIAN_VAULT ~/notes
+
 fish_add_path -g ~/.local/bin ~/bin ~/.cargo/bin ~/go/bin /usr/local/go/bin \
     ~/.bun/bin ~/.yarn/bin ~/.config/yarn/global/node_modules/.bin \
     ~/.opencode/bin /usr/lib/dart/bin /opt/apache-maven-3.8.5/bin /opt/allure-2.10.0/bin

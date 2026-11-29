@@ -1,0 +1,42 @@
+/* Kanagawa: Obsidian colours. theme-set copies this to
+   $OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css; enable "zot-theme" once
+   under Settings > Appearance > CSS snippets. */
+.theme-dark,
+.theme-light {
+    --background-primary: #1F1F28;
+    --background-primary-alt: #16161D;
+    --background-secondary: #16161D;
+    --background-secondary-alt: #2A2A37;
+    --background-modifier-border: #54546D;
+    --background-modifier-hover: #2A2A3780;
+    --titlebar-background: #16161D;
+    --titlebar-background-focused: #2A2A37;
+
+    --text-normal: #DCD7BA;
+    --text-muted: #C8C093;
+    --text-faint: #727169;
+    --text-on-accent: #1F1F28;
+    --text-selection: #2D4F67;
+
+    --color-accent: #7E9CD8;
+    --interactive-accent: #7E9CD8;
+    --interactive-accent-hover: #7FB4CA;
+    --text-accent: #7E9CD8;
+    --text-accent-hover: #7FB4CA;
+    --link-color: #7E9CD8;
+    --link-external-color: #6A9589;
+
+    --color-red: #E46876;
+    --color-green: #98BB6C;
+    --color-yellow: #E6C384;
+    --color-blue: #7FB4CA;
+    --color-purple: #957FB8;
+    --color-cyan: #6A9589;
+
+    --h1-color: #7E9CD8;
+    --h2-color: #957FB8;
+    --h3-color: #6A9589;
+    --h4-color: #98BB6C;
+    --h5-color: #E6C384;
+    --h6-color: #C8C093;
+}

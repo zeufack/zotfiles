@@ -83,6 +83,8 @@ bindsym $mod+Escape exec $lock
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+t exec ~/.local/bin/theme-set
 bindsym $mod+Shift+w exec ~/.local/bin/wallpaper-set
+# Obsidian: focus it, or start it
+bindsym $mod+o exec ~/.local/bin/obsidian
 # Power menu (lock/logout/suspend/reboot/shutdown); plain exit prompt without wlogout
 bindsym $mod+Shift+e exec ~/.local/bin/power-menu
 

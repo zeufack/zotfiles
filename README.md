@@ -63,6 +63,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `$mod+Shift+r`                     | Record an area or window (Escape: whole screen); press again to stop. Saved to `~/Videos` |
 | `$mod+Shift+t`                     | Pick a theme                          |
 | `$mod+Shift+w`                     | Pick a wallpaper                      |
+| `$mod+o`                           | Focus Obsidian, or start it           |
 | `$mod+Shift+e`                     | Power menu (press again to close)     |
 | `$mod+Escape`                      | Lock                                  |
 | `$mod+Shift+c`                     | Reload sway                           |
@@ -139,10 +140,20 @@ reopened.
 
 A theme is a folder with one file per app: `sway.conf`, `waybar.css` (also used by
 the power menu), `rofi.rasi`, `foot.ini`, `dunst.conf`, `swaylock.conf`,
-`tmux.conf`, `fish.fish`, `tide.fish`, `zathurarc` and `nvim.lua` (the colorscheme
+`tmux.conf`, `fish.fish`, `tide.fish`, `zathurarc`, `obsidian.css` and `nvim.lua` (the colorscheme
 name; its plugin must be in `nvim/lua/plugins.lua`). Copy an existing theme to
 make a new one. Drop a `wallpaper.jpg` (or .png/.webp/.jxl) in a theme to ship a
 wallpaper; `~/Pictures/wallpaper.*` still wins if present.
+
+### Obsidian
+
+`bootstrap.sh` installs Obsidian from Flathub and runs it on Wayland. The vault
+is not part of this repo: keep it in its own git repo at `$OBSIDIAN_VAULT`
+(`~/notes`, set in `conf.d/env.fish`). Obsidian keeps its settings inside the
+vault, so `theme-set` copies the theme's `obsidian.css` to
+`$OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css`, and Obsidian picks up the
+change straight away. Turn the snippet on once under Settings → Appearance →
+CSS snippets, with the base colour scheme set to dark.
 
 ## Shell
 

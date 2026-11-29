@@ -1,0 +1,42 @@
+/* Catppuccin Mocha: Obsidian colours. theme-set copies this to
+   $OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css; enable "zot-theme" once
+   under Settings > Appearance > CSS snippets. */
+.theme-dark,
+.theme-light {
+    --background-primary: #1E1E2E;
+    --background-primary-alt: #181825;
+    --background-secondary: #181825;
+    --background-secondary-alt: #313244;
+    --background-modifier-border: #585B70;
+    --background-modifier-hover: #31324480;
+    --titlebar-background: #181825;
+    --titlebar-background-focused: #313244;
+
+    --text-normal: #CDD6F4;
+    --text-muted: #BAC2DE;
+    --text-faint: #6C7086;
+    --text-on-accent: #1E1E2E;
+    --text-selection: #414356;
+
+    --color-accent: #89B4FA;
+    --interactive-accent: #89B4FA;
+    --interactive-accent-hover: #74C7EC;
+    --text-accent: #89B4FA;
+    --text-accent-hover: #74C7EC;
+    --link-color: #89B4FA;
+    --link-external-color: #94E2D5;
+
+    --color-red: #F38BA8;
+    --color-green: #A6E3A1;
+    --color-yellow: #F9E2AF;
+    --color-blue: #74C7EC;
+    --color-purple: #CBA6F7;
+    --color-cyan: #94E2D5;
+
+    --h1-color: #89B4FA;
+    --h2-color: #CBA6F7;
+    --h3-color: #94E2D5;
+    --h4-color: #A6E3A1;
+    --h5-color: #F9E2AF;
+    --h6-color: #BAC2DE;
+}

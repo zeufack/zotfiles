@@ -1,0 +1,42 @@
+/* Tokyo Night: Obsidian colours. theme-set copies this to
+   $OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css; enable "zot-theme" once
+   under Settings > Appearance > CSS snippets. */
+.theme-dark,
+.theme-light {
+    --background-primary: #1A1B26;
+    --background-primary-alt: #16161E;
+    --background-secondary: #16161E;
+    --background-secondary-alt: #292E42;
+    --background-modifier-border: #414868;
+    --background-modifier-hover: #292E4280;
+    --titlebar-background: #16161E;
+    --titlebar-background-focused: #292E42;
+
+    --text-normal: #C0CAF5;
+    --text-muted: #A9B1D6;
+    --text-faint: #565F89;
+    --text-on-accent: #1A1B26;
+    --text-selection: #283457;
+
+    --color-accent: #7AA2F7;
+    --interactive-accent: #7AA2F7;
+    --interactive-accent-hover: #7DCFFF;
+    --text-accent: #7AA2F7;
+    --text-accent-hover: #7DCFFF;
+    --link-color: #7AA2F7;
+    --link-external-color: #7DCFFF;
+
+    --color-red: #F7768E;
+    --color-green: #9ECE6A;
+    --color-yellow: #E0AF68;
+    --color-blue: #7DCFFF;
+    --color-purple: #BB9AF7;
+    --color-cyan: #7DCFFF;
+
+    --h1-color: #7AA2F7;
+    --h2-color: #BB9AF7;
+    --h3-color: #7DCFFF;
+    --h4-color: #9ECE6A;
+    --h5-color: #E0AF68;
+    --h6-color: #A9B1D6;
+}

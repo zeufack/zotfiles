@@ -31,6 +31,12 @@ if [[ ${WITH_COPR:-0} == 1 ]]; then
     sudo dnf install -y ghostty yazi
 fi
 
+echo ">> flatpak: Obsidian"
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak install -y --noninteractive flathub md.obsidian.Obsidian
+# Native Wayland (sharp text under sway); ~/.local/bin/obsidian passes the same flags
+flatpak override --user --socket=wayland --env=OBSIDIAN_USE_WAYLAND=1 md.obsidian.Obsidian
+
 # Icons for waybar, eza and nvim (Fedora doesn't package Nerd Fonts)
 fontdir="$HOME/.local/share/fonts/NerdFontsSymbolsOnly"
 if [[ ! -d $fontdir ]]; then

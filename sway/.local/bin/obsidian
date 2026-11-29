@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Obsidian ($mod+o): focus its window if it's open, else start it on Wayland.
+# The Flatpak sets app_id "obsidian" (class under XWayland), which
+# config.d/50-rules-apps.conf sends to workspace 4.
+set -euo pipefail
+
+if [[ -n ${SWAYSOCK:-} ]] && swaymsg -t get_tree | jq -e \
+    '[.. | objects | select(.app_id == "obsidian" or .window_properties?.class == "obsidian")] | length > 0' \
+    >/dev/null; then
+    swaymsg '[app_id="^obsidian$"] focus' >/dev/null 2>&1 ||
+        swaymsg '[class="^obsidian$"] focus' >/dev/null 2>&1 || true
+    exit
+fi
+
+exec flatpak run md.obsidian.Obsidian --ozone-platform=wayland --enable-features=WaylandWindowDecorations "$@"

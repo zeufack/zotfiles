@@ -1,0 +1,42 @@
+/* Rosé Pine: Obsidian colours. theme-set copies this to
+   $OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css; enable "zot-theme" once
+   under Settings > Appearance > CSS snippets. */
+.theme-dark,
+.theme-light {
+    --background-primary: #191724;
+    --background-primary-alt: #1F1D2E;
+    --background-secondary: #1F1D2E;
+    --background-secondary-alt: #26233A;
+    --background-modifier-border: #524F67;
+    --background-modifier-hover: #26233A80;
+    --titlebar-background: #1F1D2E;
+    --titlebar-background-focused: #26233A;
+
+    --text-normal: #E0DEF4;
+    --text-muted: #908CAA;
+    --text-faint: #6E6A86;
+    --text-on-accent: #191724;
+    --text-selection: #403D52;
+
+    --color-accent: #C4A7E7;
+    --interactive-accent: #C4A7E7;
+    --interactive-accent-hover: #9CCFD8;
+    --text-accent: #C4A7E7;
+    --text-accent-hover: #9CCFD8;
+    --link-color: #C4A7E7;
+    --link-external-color: #EBBCBA;
+
+    --color-red: #EB6F92;
+    --color-green: #31748F;
+    --color-yellow: #F6C177;
+    --color-blue: #9CCFD8;
+    --color-purple: #C4A7E7;
+    --color-cyan: #EBBCBA;
+
+    --h1-color: #C4A7E7;
+    --h2-color: #C4A7E7;
+    --h3-color: #EBBCBA;
+    --h4-color: #31748F;
+    --h5-color: #F6C177;
+    --h6-color: #908CAA;
+}

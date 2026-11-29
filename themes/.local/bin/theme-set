@@ -35,6 +35,14 @@ ln -sfn "$name" "$current"
 mkdir -p "$HOME/.config/dunst/dunstrc.d"
 ln -sfn "$current/dunst.conf" "$HOME/.config/dunst/dunstrc.d/90-theme.conf"
 
+# Obsidian keeps its settings in the vault, so copy the theme's snippet there.
+# Obsidian reloads a snippet when the file changes.
+vault=${OBSIDIAN_VAULT:-$HOME/notes}
+if [[ -d $vault/.obsidian && -f $current/obsidian.css ]]; then
+    mkdir -p "$vault/.obsidian/snippets"
+    cp -f "$current/obsidian.css" "$vault/.obsidian/snippets/zot-theme.css"
+fi
+
 # Reload what's running. Each step is skipped when the app isn't.
 # sway reload also restarts waybar (Fedora's bar block) and re-runs the wallpaper script.
 if [[ -n ${SWAYSOCK:-} ]] && pgrep -x sway >/dev/null; then
