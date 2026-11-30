@@ -2,6 +2,10 @@
 if status is-interactive
     set -g fish_greeting
 
+    # Starship reads its config on every prompt, so a theme switch shows up on
+    # the next prompt. The config is the layout plus the theme's palette.
+    set -gx STARSHIP_CONFIG ~/.cache/zot/starship.toml
+
     # Colours from the active theme. theme-set changes the universal $zot_theme,
     # which makes every running fish re-source the new colours.
     function __zot_theme_apply --on-variable zot_theme
@@ -9,11 +13,24 @@ if status is-interactive
         test -f $f; and source $f
         # tide caches two of its colours per shell
         functions -q _tide_cache_variables; and _tide_cache_variables
+
+        # Every running fish does this at once on a theme switch: write to a
+        # temp file and rename it, so starship never reads a half-written file
+        set -l layout ~/.config/starship/layout.toml
+        set -l palette ~/.config/themes/current/starship.toml
+        if type -q starship; and test -f $layout -a -f $palette
+            mkdir -p (path dirname $STARSHIP_CONFIG)
+            set -l tmp $STARSHIP_CONFIG.$fish_pid
+            cat $layout $palette >$tmp; and mv -f $tmp $STARSHIP_CONFIG
+        end
     end
     __zot_theme_apply
 
+    # Prompt: starship when installed, else tide (fisher plugin, see
+    # conf.d/00-fisher.fish). Starship's fish_prompt replaces tide's.
+    type -q starship; and starship init fish | source
+
     # Hook in tools only when they're installed
-    # Prompt: tide (fisher plugin, see conf.d/00-fisher.fish), configured by bootstrap.sh
     type -q zoxide; and zoxide init fish | source
     type -q fzf; and fzf --fish | source
     type -q direnv; and direnv hook fish | source
