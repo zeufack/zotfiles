@@ -84,8 +84,6 @@ set -U tide_character_color A6E3A1
 set -U tide_character_color_failure F38BA8
 set -U tide_prompt_color_frame_and_connection 7F849C
 set -U tide_prompt_color_separator_same_color 7F849C
-set -U tide_left_prompt_separator_same_color 7F849C
-set -U tide_right_prompt_separator_same_color 7F849C
 set -U tide_vi_mode_bg_color_default 313244
 set -U tide_vi_mode_bg_color_insert 89B4FA
 set -U tide_vi_mode_bg_color_replace A6E3A1
