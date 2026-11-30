@@ -44,15 +44,19 @@ sudo flatpak install -y --noninteractive flathub md.obsidian.Obsidian
 # Native Wayland (sharp text under sway); ~/.local/bin/obsidian passes the same flags
 flatpak override --user --socket=wayland --env=OBSIDIAN_USE_WAYLAND=1 md.obsidian.Obsidian
 
-# Icons for waybar, eza and nvim (Fedora doesn't package Nerd Fonts)
-fontdir="$HOME/.local/share/fonts/NerdFontsSymbolsOnly"
-if [[ ! -d $fontdir ]]; then
-    echo ">> Nerd Font symbols"
+# Nerd Fonts (Fedora doesn't package them): the symbols-only font gives icons
+# to waybar, eza and nvim; the patched JetBrainsMono and FiraCode carry the
+# prompt glyphs (powerline separators, OS and git icons) for tide/starship.
+for font in NerdFontsSymbolsOnly:NerdFontsSymbolsOnly JetBrainsMono:JetBrainsMonoNerd FiraCode:FiraCodeNerd; do
+    archive=${font%%:*}
+    fontdir="$HOME/.local/share/fonts/${font##*:}"
+    [[ -d $fontdir ]] && continue
+    echo ">> Nerd Font: $archive"
     mkdir -p "$fontdir"
-    curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.tar.xz \
+    curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$archive.tar.xz" \
         | tar -xJ -C "$fontdir"
     fc-cache -f "$fontdir"
-fi
+done
 
 echo ">> stow: ${PACKAGES[*]}"
 mkdir -p "$HOME/.config" "$HOME/.local/bin"
