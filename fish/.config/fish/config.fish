@@ -2,9 +2,9 @@
 if status is-interactive
     set -g fish_greeting
 
-    # Starship reads its config on every prompt, so a theme switch shows up on
-    # the next prompt. The config is the layout plus the theme's palette.
-    set -gx STARSHIP_CONFIG ~/.cache/zot/starship.toml
+    # Starship's official Tokyo Night preset, the same for every theme.
+    # Swap it with: starship preset <name> -o ~/.config/starship/starship.toml
+    set -gx STARSHIP_CONFIG ~/.config/starship/starship.toml
 
     # Colours from the active theme. theme-set changes the universal $zot_theme,
     # which makes every running fish re-source the new colours.
@@ -13,16 +13,6 @@ if status is-interactive
         test -f $f; and source $f
         # tide caches two of its colours per shell
         functions -q _tide_cache_variables; and _tide_cache_variables
-
-        # Every running fish does this at once on a theme switch: write to a
-        # temp file and rename it, so starship never reads a half-written file
-        set -l layout ~/.config/starship/layout.toml
-        set -l palette ~/.config/themes/current/starship.toml
-        if type -q starship; and test -f $layout -a -f $palette
-            mkdir -p (path dirname $STARSHIP_CONFIG)
-            set -l tmp $STARSHIP_CONFIG.$fish_pid
-            cat $layout $palette >$tmp; and mv -f $tmp $STARSHIP_CONFIG
-        end
     end
     __zot_theme_apply
 

@@ -135,13 +135,14 @@ theme-set --list       # theme names; --current prints the active one
 ```
 
 Switching reloads sway, waybar, tmux and dunst, and recolours running fish shells
-(including the starship or tide prompt) and nvim. The power menu, PDF viewer and lock screen
+(and the tide prompt, when it is the one in use) and nvim. The starship prompt
+keeps its own colours. The power menu, PDF viewer and lock screen
 pick it up the next time they open. Open foot windows keep the old colours until
 reopened.
 
 A theme is a folder with one file per app: `sway.conf`, `waybar.css` (also used by
 the power menu), `rofi.rasi`, `foot.ini`, `dunst.conf`, `swaylock.conf`,
-`tmux.conf`, `fish.fish`, `starship.toml`, `tide.fish`, `zathurarc`, `obsidian.css` and `nvim.lua` (the colorscheme
+`tmux.conf`, `fish.fish`, `tide.fish`, `zathurarc`, `obsidian.css` and `nvim.lua` (the colorscheme
 name; its plugin must be in `nvim/lua/plugins.lua`). Copy an existing theme to
 make a new one. Drop a `wallpaper.jpg` (or .png/.webp/.jxl) in a theme to ship a
 wallpaper; `~/Pictures/wallpaper.*` still wins if present.
@@ -160,13 +161,14 @@ CSS snippets, with the base colour scheme set to dark.
 
 fish, with the environment and PATH in `conf.d/env.fish`.
 
-- **Prompt:** starship, laid out like tide's Rainbow style on two lines (OS,
-  folder, git, then exit status, duration, language versions and time on the
-  right). The layout is `~/.config/starship/layout.toml` and the colours are the
-  theme's `starship.toml` palette. fish joins the two into
-  `~/.cache/zot/starship.toml` (`$STARSHIP_CONFIG`) at startup and on every
-  theme switch, so edit the source files, not the generated one. Without
-  starship, fish falls back to tide (`tide configure` changes its layout).
+- **Prompt:** starship with its official
+  [Tokyo Night preset](https://starship.rs/presets/tokyo-night), unchanged, in
+  `~/.config/starship/starship.toml` (`$STARSHIP_CONFIG`). It doesn't follow
+  `theme-set`. Prompt styles come from starship's
+  [official presets](https://starship.rs/presets/): replace the file with
+  `starship preset <name> -o ~/.config/starship/starship.toml` rather than
+  editing it by hand. Without starship, fish falls back to tide (`tide
+  configure` changes its layout).
   Fisher plugins live in `~/.local/share/fisher`, and `fish_plugins` lists them.
 - **Tools:** zoxide (`z <dir>`), fzf (`Ctrl+r` history, `Ctrl+t` files,
   `Alt+c` folders), direnv, eza for `ls`/`ll`/`lt`, and `mkcd` to make a folder
