@@ -66,7 +66,7 @@ gaps inner 6
 smart_gaps on
 smart_borders on
 focus_follows_mouse yes
-mouse_warping container
+mouse_warping output
 
 # Window colours come from the active theme (theme-set, $mod+Shift+t)
 include ~/.config/themes/current/sway.conf
