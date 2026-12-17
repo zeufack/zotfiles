@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(sway waybar themes dunst foot rofi fish tmux nvim wlogout zathura kanshi)
+PACKAGES=(sway waybar themes dunst foot ghostty rofi fish tmux nvim wlogout zathura kanshi)
 
 DNF_PKGS=(
     stow fish tmux neovim

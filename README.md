@@ -32,6 +32,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `waybar`   | Status bar, based on [athena](https://github.com/haikal-hakim/athena) (MIT) and adapted for sway |
 | `themes`   | Colour themes and `theme-set` (see [Themes](#themes))                   |
 | `dunst`    | Notifications, including the volume/brightness level bars             |
+| `ghostty`  | Terminal, FiraCode Nerd Font; colours follow the theme                   |
 | `foot`     | Terminal (used when ghostty isn't installed)                            |
 | `rofi`     | Launcher, window switcher, clipboard history, theme picker              |
 | `fish`     | Shell, with the [starship](https://starship.rs) prompt (see [Shell](#shell)) |
@@ -134,14 +135,14 @@ theme-set kanagawa     # switch directly
 theme-set --list       # theme names; --current prints the active one
 ```
 
-Switching reloads sway, waybar, tmux and dunst, and recolours running fish shells
+Switching reloads sway, waybar, tmux, dunst and ghostty, and recolours running fish shells
 (and the tide prompt, when it is the one in use) and nvim. The starship prompt
 keeps its own colours. The power menu, PDF viewer and lock screen
 pick it up the next time they open. Open foot windows keep the old colours until
 reopened.
 
 A theme is a folder with one file per app: `sway.conf`, `waybar.css` (also used by
-the power menu), `rofi.rasi`, `foot.ini`, `dunst.conf`, `swaylock.conf`,
+the power menu), `rofi.rasi`, `foot.ini`, `ghostty`, `dunst.conf`, `swaylock.conf`,
 `tmux.conf`, `fish.fish`, `tide.fish`, `zathurarc`, `obsidian.css` and `nvim.lua` (the colorscheme
 name; its plugin must be in `nvim/lua/plugins.lua`). Copy an existing theme to
 make a new one. Drop a `wallpaper.jpg` (or .png/.webp/.jxl) in a theme to ship a
