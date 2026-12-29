@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconnect Bluetooth headsets that stutter after a reconnection
+
+[Service]
+ExecStart=%h/.local/bin/bt-reconnect "Srhythm NC35"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -19,7 +19,7 @@ WITH_COPR=1 ./bootstrap.sh  # also ghostty + yazi from COPR
 - installs the [starship](https://starship.rs) prompt (from the `atim/starship` COPR)
 - installs tmux plugins (TPM) and fish plugins (fisher, tide) and sets up the tide prompt as a fallback
 - sets the theme to Tokyo Night if none is set yet
-- enables the ssh-agent and kanshi user services
+- enables the ssh-agent, kanshi and bt-reconnect user services
 - sets GTK apps to dark mode, and fish as the login shell
 
 Or link single packages: `stow -t ~ sway waybar fish`.
@@ -41,6 +41,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `wlogout`  | Power menu: one row of lock, hibernate, logout, shutdown, suspend, reboot |
 | `zathura`  | PDF viewer (vim keys, `Ctrl+r` for dark pages)                          |
 | `kanshi`   | Monitor profiles (see [Monitors](#monitors))                            |
+| `bluetooth`| `bt-reconnect`, a user service that reconnects headsets whose sound stutters after a reconnection; their names are in its unit file |
 | `i3`, `zsh`| Previous X11 setup, kept for reference (not stowed)                     |
 
 ## Sway

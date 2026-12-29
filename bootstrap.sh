@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(sway waybar themes dunst foot ghostty rofi fish tmux nvim wlogout zathura kanshi)
+PACKAGES=(sway waybar themes dunst foot ghostty rofi fish tmux nvim wlogout zathura kanshi bluetooth)
 
 DNF_PKGS=(
     stow fish tmux neovim
@@ -91,6 +91,10 @@ fi
 
 echo ">> kanshi (monitor profiles, starts with the sway session)"
 systemctl --user enable kanshi.service
+
+echo ">> bt-reconnect (fixes headsets that stutter after a reconnection)"
+systemctl --user daemon-reload
+systemctl --user enable --now bt-reconnect.service
 
 echo ">> GTK: dark mode"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark

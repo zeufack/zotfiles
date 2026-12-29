@@ -1,0 +1,96 @@
+#!/usr/bin/python3
+"""Redo Bluetooth audio connections that are likely to stutter.
+
+Usage: bt-reconnect NAME...   (names as shown by `bluetoothctl devices`)
+
+After some reconnections the sound stutters until the laptop disconnects and
+connects again. The transport's path in BlueZ told the two apart:
+    .../dev_XX/fd0        stuttered
+    .../dev_XX/sep2/fd0   clean
+The cause isn't proven: the headset opened the stream, or BlueZ didn't load its
+saved endpoints. Similar report: https://github.com/bluez/bluez/issues/2553
+"""
+import re
+import sys
+import time
+
+from gi.repository import Gio, GLib
+
+SUSPECT = re.compile(r"(/org/bluez/hci\d+/dev_\w{17})/fd\d+")
+TRANSPORT = "org.bluez.MediaTransport1"
+SETTLE = 4          # seconds between disconnecting and connecting
+MAX_TRIES = 3       # per device within WINDOW, so it can never loop forever
+WINDOW = 120
+
+names = set(sys.argv[1:])
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+busy = set()
+tries = {}
+
+
+def call(path, interface, method, args=None, timeout=30):
+    return bus.call_sync("org.bluez", path, interface, method, args, None,
+                         Gio.DBusCallFlags.NONE, timeout * 1000, None).unpack()
+
+
+def check(path):
+    match = SUSPECT.fullmatch(path)
+    if not match or match[1] in busy:
+        return
+    device = match[1]
+    try:
+        name = call(device, "org.freedesktop.DBus.Properties", "Get",
+                    GLib.Variant("(ss)", ("org.bluez.Device1", "Alias")))[0]
+        if name not in names:
+            return
+        now = time.monotonic()
+        recent = [t for t in tries.get(device, []) if now - t < WINDOW]
+        if len(recent) >= MAX_TRIES:
+            print(f"{name}: still suspect after {MAX_TRIES} tries, leaving it", flush=True)
+            return
+        tries[device] = recent + [now]
+        print(f"{name}: suspect connection, reconnecting", flush=True)
+        call(device, "org.bluez.Device1", "Disconnect")
+    except GLib.Error as err:
+        print(f"{device}: {err.message}", flush=True)
+        return
+    busy.add(device)
+    GLib.timeout_add_seconds(SETTLE, connect, device, name)
+
+
+def connect(device, name):
+    try:
+        call(device, "org.bluez.Device1", "Connect")
+        print(f"{name}: reconnected", flush=True)
+    except GLib.Error as err:
+        print(f"{name}: reconnect failed: {err.message}", flush=True)
+    busy.discard(device)
+    # The new connection may be a suspect one too
+    GLib.timeout_add_seconds(3, check_existing)
+    return GLib.SOURCE_REMOVE
+
+
+def check_existing():
+    try:
+        objects = call("/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects")[0]
+    except GLib.Error:
+        return GLib.SOURCE_REMOVE  # bluetoothd isn't running yet
+    for path, interfaces in objects.items():
+        if TRANSPORT in interfaces:
+            check(path)
+    return GLib.SOURCE_REMOVE
+
+
+def on_added(_bus, _sender, _path, _interface, _signal, params):
+    path, interfaces = params.unpack()
+    if TRANSPORT in interfaces:
+        check(path)
+
+
+if __name__ == "__main__":
+    if not names:
+        sys.exit(__doc__)
+    bus.signal_subscribe("org.bluez", "org.freedesktop.DBus.ObjectManager",
+                         "InterfacesAdded", "/", None, Gio.DBusSignalFlags.NONE, on_added)
+    check_existing()
+    GLib.MainLoop().run()
