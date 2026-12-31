@@ -92,7 +92,7 @@ fi
 echo ">> kanshi (monitor profiles, starts with the sway session)"
 systemctl --user enable kanshi.service
 
-echo ">> bt-reconnect (fixes headsets that stutter after a reconnection)"
+echo ">> bt-reconnect (fixes Bluetooth audio that stutters after a reconnection)"
 systemctl --user daemon-reload
 systemctl --user enable --now bt-reconnect.service
 

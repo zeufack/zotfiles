@@ -1,8 +1,8 @@
 [Unit]
-Description=Reconnect Bluetooth headsets that stutter after a reconnection
+Description=Redo Bluetooth audio connections opened by the device, which stutter
 
 [Service]
-ExecStart=%h/.local/bin/bt-reconnect "Srhythm NC35"
+ExecStart=%h/.local/bin/bt-reconnect
 Restart=on-failure
 RestartSec=5
 

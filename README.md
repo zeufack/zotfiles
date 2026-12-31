@@ -41,7 +41,7 @@ Or link single packages: `stow -t ~ sway waybar fish`.
 | `wlogout`  | Power menu: one row of lock, hibernate, logout, shutdown, suspend, reboot |
 | `zathura`  | PDF viewer (vim keys, `Ctrl+r` for dark pages)                          |
 | `kanshi`   | Monitor profiles (see [Monitors](#monitors))                            |
-| `bluetooth`| `bt-reconnect`, a user service that reconnects headsets whose sound stutters after a reconnection; their names are in its unit file |
+| `bluetooth`| `bt-reconnect`, a user service that redoes audio connections opened by the headset or speaker, because they stutter |
 | `i3`, `zsh`| Previous X11 setup, kept for reference (not stowed)                     |
 
 ## Sway

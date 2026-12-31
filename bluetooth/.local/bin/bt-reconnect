@@ -1,28 +1,29 @@
 #!/usr/bin/python3
-"""Redo Bluetooth audio connections that are likely to stutter.
+"""Redo Bluetooth audio connections that the device opened itself.
 
-Usage: bt-reconnect NAME...   (names as shown by `bluetoothctl devices`)
+With some headsets and speakers the sound stutters when the device opens the link, and
+is clean when the laptop does. The kernel knows which side did (HCIGETCONNLIST,
+readable without root); BlueZ's own properties are the same in both cases.
+Similar report: https://github.com/bluez/bluez/issues/2553
 
-After some reconnections the sound stutters until the laptop disconnects and
-connects again. The transport's path in BlueZ told the two apart:
-    .../dev_XX/fd0        stuttered
-    .../dev_XX/sep2/fd0   clean
-The cause isn't proven: the headset opened the stream, or BlueZ didn't load its
-saved endpoints. Similar report: https://github.com/bluez/bluez/issues/2553
+Covers every device the laptop plays sound to (A2DP), whatever its name.
 """
-import re
-import sys
+import fcntl
+import socket
+import struct
 import time
 
 from gi.repository import Gio, GLib
 
-SUSPECT = re.compile(r"(/org/bluez/hci\d+/dev_\w{17})/fd\d+")
+HCIGETCONNLIST = 0x800448D4
+ACL_LINK = 1
+MAX_LINKS = 20
 TRANSPORT = "org.bluez.MediaTransport1"
+PLAYBACK = "0000110a-0000-1000-8000-00805f9b34fb"  # the laptop is the A2DP source
 SETTLE = 4          # seconds between disconnecting and connecting
-MAX_TRIES = 3       # per device within WINDOW, so it can never loop forever
+MAX_TRIES = 4       # per device within WINDOW, so it can never loop forever
 WINDOW = 120
 
-names = set(sys.argv[1:])
 bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
 busy = set()
 tries = {}
@@ -33,26 +34,39 @@ def call(path, interface, method, args=None, timeout=30):
                          Gio.DBusCallFlags.NONE, timeout * 1000, None).unpack()
 
 
-def check(path):
-    match = SUSPECT.fullmatch(path)
-    if not match or match[1] in busy:
+def opened_by_device(device):
+    """True if the other side opened the link to `device` (/org/bluez/hciN/dev_XX_...)."""
+    adapter, address = device.split("/")[-2:]
+    request = bytearray(struct.pack("<HH", int(adapter[3:]), MAX_LINKS) + bytes(16 * MAX_LINKS))
+    with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_RAW, socket.BTPROTO_HCI) as hci:
+        fcntl.ioctl(hci, HCIGETCONNLIST, request)
+    for i in range(struct.unpack_from("<H", request, 2)[0]):
+        # struct hci_conn_info: handle, address, type, out, state, link_mode
+        _, raw, kind, out, _, _ = struct.unpack_from("<H6sBBHI", request, 4 + 16 * i)
+        if kind == ACL_LINK and raw[::-1].hex("_").upper() == address[4:]:
+            return not out
+    return False
+
+
+def check(path, uuid):
+    device = path[:path.index("/dev_") + 22]
+    if uuid.lower() != PLAYBACK or device in busy:
         return
-    device = match[1]
     try:
+        if not opened_by_device(device):
+            return
         name = call(device, "org.freedesktop.DBus.Properties", "Get",
                     GLib.Variant("(ss)", ("org.bluez.Device1", "Alias")))[0]
-        if name not in names:
-            return
         now = time.monotonic()
         recent = [t for t in tries.get(device, []) if now - t < WINDOW]
         if len(recent) >= MAX_TRIES:
-            print(f"{name}: still suspect after {MAX_TRIES} tries, leaving it", flush=True)
+            print(f"{name}: still opened by the device after {MAX_TRIES} tries, leaving it", flush=True)
             return
         tries[device] = recent + [now]
-        print(f"{name}: suspect connection, reconnecting", flush=True)
+        print(f"{name}: opened by the device, reconnecting", flush=True)
         call(device, "org.bluez.Device1", "Disconnect")
-    except GLib.Error as err:
-        print(f"{device}: {err.message}", flush=True)
+    except (GLib.Error, OSError) as err:
+        print(f"{device}: {err}", flush=True)
         return
     busy.add(device)
     GLib.timeout_add_seconds(SETTLE, connect, device, name)
@@ -65,7 +79,7 @@ def connect(device, name):
     except GLib.Error as err:
         print(f"{name}: reconnect failed: {err.message}", flush=True)
     busy.discard(device)
-    # The new connection may be a suspect one too
+    # The device may have got in first again while we waited
     GLib.timeout_add_seconds(3, check_existing)
     return GLib.SOURCE_REMOVE
 
@@ -77,19 +91,17 @@ def check_existing():
         return GLib.SOURCE_REMOVE  # bluetoothd isn't running yet
     for path, interfaces in objects.items():
         if TRANSPORT in interfaces:
-            check(path)
+            check(path, interfaces[TRANSPORT].get("UUID", ""))
     return GLib.SOURCE_REMOVE
 
 
 def on_added(_bus, _sender, _path, _interface, _signal, params):
     path, interfaces = params.unpack()
     if TRANSPORT in interfaces:
-        check(path)
+        check(path, interfaces[TRANSPORT].get("UUID", ""))
 
 
 if __name__ == "__main__":
-    if not names:
-        sys.exit(__doc__)
     bus.signal_subscribe("org.bluez", "org.freedesktop.DBus.ObjectManager",
                          "InterfacesAdded", "/", None, Gio.DBusSignalFlags.NONE, on_added)
     check_existing()
