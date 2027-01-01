@@ -128,7 +128,7 @@ the theme's wallpaper (if any), then Fedora's default.
 
 Every app takes its colours from `~/.config/themes/current/`, a link to one of
 the themes in `themes/.config/themes/`: Tokyo Night (default), Catppuccin Mocha,
-Kanagawa and Rosé Pine.
+Kanagawa, Rosé Pine and [Dracula](https://draculatheme.com).
 
 ```sh
 theme-set              # rofi picker, also on $mod+Shift+t

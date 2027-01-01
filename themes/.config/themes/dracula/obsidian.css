@@ -1,0 +1,42 @@
+/* Dracula: Obsidian colours. theme-set copies this to
+   $OBSIDIAN_VAULT/.obsidian/snippets/zot-theme.css; enable "zot-theme" once
+   under Settings > Appearance > CSS snippets. */
+.theme-dark,
+.theme-light {
+    --background-primary: #282A36;
+    --background-primary-alt: #21222C;
+    --background-secondary: #21222C;
+    --background-secondary-alt: #44475A;
+    --background-modifier-border: #6272A4;
+    --background-modifier-hover: #44475A80;
+    --titlebar-background: #21222C;
+    --titlebar-background-focused: #44475A;
+
+    --text-normal: #F8F8F2;
+    --text-muted: #F8F8F2;
+    --text-faint: #6272A4;
+    --text-on-accent: #282A36;
+    --text-selection: #44475A;
+
+    --color-accent: #BD93F9;
+    --interactive-accent: #BD93F9;
+    --interactive-accent-hover: #FF79C6;
+    --text-accent: #BD93F9;
+    --text-accent-hover: #FF79C6;
+    --link-color: #BD93F9;
+    --link-external-color: #8BE9FD;
+
+    --color-red: #FF5555;
+    --color-green: #50FA7B;
+    --color-yellow: #F1FA8C;
+    --color-blue: #8BE9FD;
+    --color-purple: #BD93F9;
+    --color-cyan: #8BE9FD;
+
+    --h1-color: #BD93F9;
+    --h2-color: #FF79C6;
+    --h3-color: #8BE9FD;
+    --h4-color: #50FA7B;
+    --h5-color: #F1FA8C;
+    --h6-color: #F8F8F2;
+}

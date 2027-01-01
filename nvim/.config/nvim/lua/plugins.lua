@@ -42,6 +42,7 @@ pckr.add({
     { "catppuccin/nvim" },
     { "rebelot/kanagawa.nvim" },
     { "rose-pine/neovim" },
+    { "dracula/vim" },
 
     -- Treesitter (+ JSX/HTML auto-tags via ts-autotag). Eager: the main branch
     -- doesn't support lazy-loading, and its FileType hook must exist before the

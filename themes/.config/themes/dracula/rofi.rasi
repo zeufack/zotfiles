@@ -1,0 +1,8 @@
+/* Dracula (imported by ~/.config/rofi/config.rasi) */
+* {
+    bg:      #282A36;
+    bg-alt:  #44475A;
+    fg:      #F8F8F2;
+    fg-dim:  #FF79C6;
+    accent:  #BD93F9;
+}
